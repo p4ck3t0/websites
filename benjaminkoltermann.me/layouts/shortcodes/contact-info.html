@@ -1,0 +1,26 @@
+{{/*
+  Contact section without the form — only shows the contact details.
+  Uses the theme's contact-section markup/classes so styling stays the same.
+
+  Params: title, email_title, email, address_title, address, sectionId (default "contact")
+*/}}
+{{ $sectionId := .Get "sectionId" | default "contact" }}
+<section id="{{ $sectionId }}" class="section section--contact pt-0">
+  <div class="container">
+    <div class="contact w-100">
+      <h2>{{ .Get "title" | default (i18n "contact_title") }}</h2>
+      <div class="row pt-2">
+        <div class="col-12 contact__info">
+          {{ with .Get "email" }}
+          <h3>{{ $.Get "email_title" | default (i18n "contact_email_title") }}</h3>
+          <span>{{ . | safeHTML }}</span>
+          {{ end }}
+          {{ with .Get "address" }}
+          <h3>{{ $.Get "address_title" | default (i18n "contact_address_title") }}</h3>
+          <span>{{ . | safeHTML }}</span>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

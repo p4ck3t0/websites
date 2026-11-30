@@ -1,0 +1,6 @@
+{{- /* Company name of an experience page; linked to .Params.companyUrl when set. */ -}}
+{{- with .Params.companyUrl -}}
+<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.company }}</a>
+{{- else -}}
+{{ .Params.company }}
+{{- end -}}

@@ -1,0 +1,31 @@
+{{/* Site override of the theme footer: section links on the left, social icons
+   (footer menu entries with `pre`) on the right, no copyright notice and no
+   language/color selectors (both are disabled on this site anyway). */}}
+<footer class="footer w-100 d-print-none">
+
+  {{ $footer := where (where .Site.Pages "Type" "footer") "Lang" .Lang }}
+  {{ range (sort $footer "Date" "desc") }}
+    {{ .Content | safeHTML }}
+  {{ end }}
+
+  <div class="container items">
+    <div class="site-footer">
+      <nav class="footer_links" aria-label='{{ i18n "footer_navigation" }}'>
+        <ul class="navbar-nav">
+          {{- range .Site.Menus.footer }}{{ if not .Pre }}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ .URL | relURL }}">{{ .Name | upper }}</a>
+          </li>
+          {{- end }}{{ end }}
+        </ul>
+      </nav>
+      <div class="site-footer__social">
+        {{- range .Site.Menus.footer }}{{ if .Pre }}
+        <a href="{{ .URL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .Name }}">
+          <i class="icon-{{ .Pre }}" aria-hidden="true"></i>
+        </a>
+        {{- end }}{{ end }}
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,7 +1,19 @@
+# Netlify runs `npm install` automatically (package.json provides Bootstrap etc.)
+# and checks out the theme git submodule. The theme needs Hugo >= 0.163 and
+# Dart Sass, which is downloaded here because Netlify doesn't ship it.
 [build]
 publish = "public"
-command = "hugo --gc --minify"
+command = """\
+  curl -sLJO https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz && \
+  tar -xf dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz && \
+  rm dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz && \
+  export PATH="$PWD/dart-sass:$PATH" && \
+  hugo --gc --minify \
+  """
+
+[build.environment]
+HUGO_VERSION = "0.170.0"
+DART_SASS_VERSION = "1.95.0"
 
 [context.production.environment]
-HUGO_VERSION = "0.133.0"
 HUGO_ENV = "production"

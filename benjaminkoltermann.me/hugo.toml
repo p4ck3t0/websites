@@ -1,90 +1,277 @@
 baseURL = "https://benjaminkoltermann.me"
-languageCode = "en-us"
+locale = "en-us"
+title = "Benjamin Koltermann"
 theme = "adritian-free-hugo-theme"
 enableEmoji = true
+# Required for layouts/robots.txt to be rendered — Hugo ignores a custom
+# robots.txt template unless this is explicitly enabled.
+# https://gohugo.io/templates/robots/
+enableRobotsTXT = true
 
-# Plugins
-[params.plugins]
+[module]
 
-  # CSS Plugins
-  [[params.plugins.css]]
-  URL = "css/main.css"
-  [[params.plugins.css]]
-  URL = "css/rad-icons.css"
-  [[params.plugins.css]]
-  URL = "css/custom.css"
+  [module.hugoVersion]
+    extended = true
+    min = "0.163.0"
 
-  # JS Plugins
-  [[params.plugins.js]]
-  URL = "js/rad-animations.js"
-  [[params.plugins.js]]
-  URL = "js/sticky-header.js"
-  [[params.plugins.js]]
-  URL = "js/library/fontfaceobserver.js"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
 
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
 
-# navigation
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+
+  # Bootstrap is installed from npm (see package.json) — run `npm install` first.
+  [[module.mounts]]
+    source = "node_modules/bootstrap/scss"
+    target = "assets/scss/bootstrap"
+
+  [[module.mounts]]
+    source = "node_modules/bootstrap/dist/js"
+    target = "assets/js/bootstrap"
+
+  [[module.mounts]]
+    source = "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+    target = "assets/js/vendor/bootstrap.bundle.min.js"
+
+  [[module.mounts]]
+    source = "node_modules/bootstrap-print-css/css/bootstrap-print.css"
+    target = "assets/css/bootstrap-print.css"
+
+  ## Search & sanitization
+  [[module.mounts]]
+    source = "node_modules/fuse.js/dist/fuse.min.js"
+    target = "static/js/fuse.min.js"
+
+  [[module.mounts]]
+    source = "node_modules/dompurify/dist/purify.min.js"
+    target = "static/js/purify.min.js"
+
+# Navigation — links use "/#…" so they also work from sub-pages like /experience
 [menu]
 
-#TODO Footer blogs rein
+  [[menu.header]]
+  name = "About"
+  URL = "/#about"
+  weight = 1
 
   [[menu.header]]
-  name = "Tech Blog"
-  URL = "https://p4ck3t0.de"
+  name = "Education"
+  URL = "/#education"
   weight = 2
 
   [[menu.header]]
-  name = "Kubernetes Blog"
-  URL = "https://kubernetes-security.com"
+  name = "Experience"
+  URL = "/#experience"
   weight = 3
 
   [[menu.header]]
-  name = "Current Projects"
-  URL = "#portfolio"
+  name = "Volunteering"
+  URL = "/#volunteering"
   weight = 4
 
   [[menu.header]]
   name = "Contact"
-  URL = "#contact"
+  URL = "/#contact"
   weight = 5
 
+  # Footer: all sections + social profiles (`pre` = icon-only link)
   [[menu.footer]]
   name = "About"
-  URL = "#about"
+  URL = "/#about"
+  weight = 1
+
+  [[menu.footer]]
+  name = "Education"
+  URL = "/#education"
   weight = 2
 
   [[menu.footer]]
   name = "Experience"
-  URL = "#experience"
+  URL = "/#experience"
+  weight = 3
+
+  [[menu.footer]]
+  name = "Volunteering"
+  URL = "/#volunteering"
   weight = 4
 
   [[menu.footer]]
   name = "Contact"
-  URL = "#contact"
+  URL = "/#contact"
   weight = 5
 
+  [[menu.footer]]
+  name = "LinkedIn"
+  pre = "linkedin"
+  URL = "https://www.linkedin.com/in/benjamin-koltermann/"
+  weight = 6
+
+  [[menu.footer]]
+  name = "GitHub"
+  pre = "square-github"
+  URL = "https://github.com/p4ck3t0"
+  weight = 7
+
+  [[menu.footer]]
+  name = "X"
+  pre = "x-twitter"
+  URL = "https://x.com/p4ck3t0"
+  weight = 8
+
+# Related content configuration
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = false
+
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+# Performance optimizations
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    lineNos = false
+    noClasses = false
+    style = "github"
+
+[imaging]
+  resampleFilter = "Lanczos"
+  anchor = "Smart"
+  [imaging.jpeg]
+    quality = 85
+  [imaging.webp]
+    quality = 85
+  [imaging.avif]
+    quality = 85
+
+[minify]
+  disableCSS = false
+  disableHTML = false
+  disableJS = false
+  disableJSON = false
+  disableSVG = false
+  disableXML = false
+  minifyOutput = true
+  [minify.tdewolff]
+    [minify.tdewolff.html]
+      keepDefaultAttrVals = true
+      keepWhitespace = false
+    [minify.tdewolff.css]
+      precision = 0
+    [minify.tdewolff.js]
+      precision = 0
+
+[outputs]
+  page = ["HTML"]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
+
+# Taxonomies
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  author = "authors"
+  series = "series"
+  topic = "topics"
 
 [params]
+  # Used for <meta name="description"> and SEO/JSON-LD.
+  description = "Benjamin Koltermann — Co-Founder & CTO of cenroq, Cloud and Kubernetes Security Engineer and CTF player based in Switzerland."
 
-  # sections = ["showcase", "about", "education", "experience", "client-and-work", "testimonial", "contact", "newsletter"]
-  sections = ["showcase", "about", "education", "testimonial", "experience", "client-and-work", "contact"]
+  # Header logo text (two parts, shown side by side).
+  logo_text1 = "Benjamin"
+  logo_text2 = "Koltermann"
+  # Optional image logo in the header:
+  # logo = "/img/logo.svg"
 
-  homepageExperienceCount = 6
+  # Show every (professional) experience entry on the homepage — there is no
+  # separate /experience page.
+  homepageExperienceCount = 50
 
-  [params.google_analytics]
-      code = ""
-      enabled = false
-  [params.google_tag_manager]
-      code = ""
-      enabled = false
+  # cenroq colors: blue (--cenroq-core-blue) as the main color; the dark blue and
+  # yellow are applied in assets/scss/site.scss. `dark` is only used in dark mode,
+  # which is disabled below.
+  themeColor = "#091B2D"
+  [params.primaryColor]
+    light = "#367BBC"
+    dark = "#4F95D6"
 
-  [params.logo]
-    text1 = "Benjamin"
-    text2 = "Koltermann"
+  [params.seo]
+    siteName = "Benjamin Koltermann"
+    siteDescription = "Benjamin Koltermann — Co-Founder & CTO of cenroq, Cloud and Kubernetes Security Engineer and CTF player based in Switzerland."
+    [params.seo.person]
+      name = "Benjamin Koltermann"
+      url = "https://benjaminkoltermann.me"
+      sameAs = [
+        "https://www.linkedin.com/in/benjamin-koltermann/",
+        "https://github.com/p4ck3t0",
+        "https://x.com/p4ck3t0",
+      ]
 
-  [params.footer]
-      copyright = "© Benjamin Koltermann"
-      [params.footer.radity_logo]
-        x = "img/general/design-and-code-radity.png"
-        _2x = "img/general/design-and-code-radity@2x.png"
-        alt = "Design & Code - Radity"
+  [params.social]
+    twitter = "p4ck3t0"
+
+  [params.experience]
+    showJobCard = true
+
+  # Light mode only: force the light theme and hide the dark/light switcher
+  # everywhere (also stops loading the dark-mode script).
+  [params.colorTheme]
+    [params.colorTheme.auto]
+      disable = true
+    [params.colorTheme.forced]
+      theme = "light"
+    [params.colorTheme.selector.disable]
+      footer = true
+      header = true
+      mobileHeader = true
+
+  # Theme CSS/JS — without these the site renders unstyled.
+  [params.plugins]
+    [[params.plugins.css]]
+    URL = "css/custom.css"
+    [[params.plugins.css]]
+    URL = "css/adritian-icons.css"
+    [[params.plugins.css]]
+    URL = "css/bootstrap-print.css"
+
+    [[params.plugins.js]]
+    URL = "js/rad-animations.js"
+    [[params.plugins.js]]
+    URL = "js/sticky-header.js"
+    [[params.plugins.js]]
+    URL = "js/library/fontfaceobserver.js"
+
+    [[params.plugins.scss]]
+    URL = "scss/adritian.scss"
+    # site styles, after the theme so they win (assets/scss/site.scss)
+    [[params.plugins.scss]]
+    URL = "scss/site.scss"

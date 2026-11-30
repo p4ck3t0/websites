@@ -1,0 +1,224 @@
+// Site-specific styles. Loaded as an SCSS plugin *after* the theme's adritian.scss
+// (see params.plugins.scss in hugo.toml), so these rules win over the theme's.
+
+// cenroq brand colors (from cenroq.com)
+$navy: #091B2D;   // --cenroq-core-navy  → replaces the theme's black
+$blue: #367BBC;   // --cenroq-core-blue  → main color (also params.primaryColor)
+$amber: #FFB100;  // --cenroq-core-amber → accents
+$ink-soft: #2a3a52; // --cenroq-ink-soft → replaces the theme's dark grey (#333)
+
+// ---------------------------------------------------------------------------
+// Text: dark blue instead of black
+// ---------------------------------------------------------------------------
+html body,
+p,
+.lead,
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1,
+.contact h1, .contact h2, .contact h3,
+.contact__info span,
+.header .navbar-brand span:nth-child(2),
+.header .navbar .nav-item .nav-link,
+.header .navbar-light .navbar-nav .nav-link,
+.platform-links [class^=icon-] {
+  color: $navy;
+}
+
+.education__date,
+.education__degree,
+.experience__date,
+.contact__info h3 {
+  color: $ink-soft;
+}
+
+a:hover {
+  color: $navy;
+}
+
+// Inline text links: dark blue, underlined in the same color
+.lead a,
+p a,
+span a {
+  color: $navy;
+  text-underline-offset: 3px;
+}
+.lead a:hover,
+p a:hover,
+span a:hover {
+  color: $blue;
+}
+
+// ---------------------------------------------------------------------------
+// Buttons: primary = yellow with dark-blue text (dark blue on hover),
+// secondary ("frameless") = dark-blue text
+// ---------------------------------------------------------------------------
+.btn-primary,
+.btn-primary:focus,
+.btn-primary.focus {
+  color: $navy;
+  background-color: $amber;
+  border-color: $amber;
+}
+.btn-primary:hover,
+.btn-primary:active {
+  color: #fff;
+  background-color: $navy;
+  border-color: $navy;
+}
+.btn-frameless {
+  color: $navy;
+}
+.btn-frameless:hover,
+.btn-frameless:focus {
+  color: $navy;
+  border-color: $navy;
+}
+
+// ---------------------------------------------------------------------------
+// Yellow accents
+// ---------------------------------------------------------------------------
+html body ::selection {
+  background-color: $amber;
+  color: $navy;
+}
+
+// short yellow bar under the section titles
+#about h2,
+#education h2,
+#experience .experience-list > h2,
+#volunteering h2,
+#contact h2 {
+  &::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 2px;
+    background-color: $amber;
+  }
+}
+
+// nav link hover underline: dark blue in the header, white in the footer
+.header .navbar .nav-item .nav-link::after {
+  background-color: $navy !important;
+}
+.footer_links .nav-item .nav-link::after {
+  background-color: #fff !important;
+}
+
+.platform-links a:hover [class^=icon-] {
+  color: $blue;
+}
+
+// ---------------------------------------------------------------------------
+// Footer (layouts/partials/footer.html): dark blue, links left, social right
+// ---------------------------------------------------------------------------
+.footer {
+  background-color: $navy;
+}
+// Dark band behind the contact card: navy-recolored copy of the theme's black
+// contact-bg.png (kept outside static/img, which the repo's .gitignore excludes).
+.section--contact {
+  background-image: url(/backgrounds/contact-bg.png);
+}
+.site-footer {
+  flex: 1 1 100%; // the theme makes .footer .container a flex row; take the full width
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.footer .site-footer .navbar-nav {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+}
+.site-footer .nav-link {
+  white-space: nowrap;
+}
+.site-footer__social {
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+}
+.site-footer__social a {
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+}
+.site-footer__social a:hover,
+.site-footer__social a:focus-visible {
+  color: $amber;
+}
+@media (max-width: 767.98px) {
+  .site-footer,
+  .footer .site-footer .navbar-nav {
+    justify-content: center;
+  }
+  .site-footer__social {
+    margin-left: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Experience entries (layouts/partials/experience.html, experience-group shortcode)
+// ---------------------------------------------------------------------------
+
+// Entries are not links: keep the theme's spacing, no hover highlight.
+.experience .experience__link {
+  display: block;
+  padding: 20px;
+  cursor: default;
+}
+
+// Company name links. The theme styles every link in an entry as a full-width
+// block (".experience:hover a { display: block }"), which made the company name
+// jump to its own line on hover; these selectors win in every state.
+.experience .experience__company a,
+.experience:hover .experience__company a,
+.experience:active .experience__company a,
+.experience.selected .experience__company a {
+  display: inline;
+  padding: 0;
+  color: inherit;
+  background-color: transparent !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+// ---------------------------------------------------------------------------
+// "Who am I?" picture: same rounded corners as the profile picture at the top
+// ---------------------------------------------------------------------------
+.about__profile-picture picture,
+.about__profile-picture img {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+// ---------------------------------------------------------------------------
+// Talks section (layouts/shortcodes/talks-list.html) — not on the page yet
+// ---------------------------------------------------------------------------
+.talk {
+  padding: 20px;
+}
+.talk__title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 4px 0;
+}
+.talk__abstract {
+  margin-top: 8px;
+}
+.talk__abstract p:last-child {
+  margin-bottom: 0;
+}
+.talk__links {
+  margin-top: 8px;
+  display: flex;
+  gap: 16px;
+}

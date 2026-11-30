@@ -1,0 +1,47 @@
+{{/*
+  Lists talks, workshops and trainings from content/talks/*.md, newest first.
+  Renders nothing while there are no (published) talks.
+
+  Params: title, sectionId (default "talks")
+  Inner content (optional) is shown as an intro below the title.
+
+  Front matter of a talk:
+    title       talk title
+    date        when it was given (shown as the year, used for sorting)
+    kind        optional label, e.g. "Talk", "Workshop", "Training"
+    event       event name, eventUrl optional link to the event
+    location    e.g. "Heidelberg, Germany"
+    slides      optional URL, or a file in static/ (e.g. "talks/troopers22.pdf")
+    video       optional URL of a recording
+  The body (optional) is a short abstract.
+*/}}
+{{ $talks := where .Site.RegularPages "Type" "talks" }}
+{{ if $talks }}
+<section id="{{ .Get "sectionId" | default "talks" }}" class="section section--border-bottom rad-animation-group talks">
+  <div class="rad-fade-down">
+    {{ with .Get "title" }}<h2>{{ . }}</h2>{{ end }}
+    {{ with .Inner }}<div class="lead">{{ $.Page.RenderString . }}</div>{{ end }}
+    <div class="row">
+      {{ range sort $talks "Date" "desc" }}
+      <div class="col-12 col-md-6 talk">
+        <div class="experience__date">
+          {{ .Date.Format "2006" }}{{ with .Params.kind }} · {{ . }}{{ end }}
+        </div>
+        <h3 class="talk__title">{{ .Title }}</h3>
+        <div class="experience__company">
+          {{ with .Params.eventUrl }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.event }}</a>{{ else }}{{ .Params.event }}{{ end }}{{ with .Params.location }}.
+          <span class="experience__location">{{ . }}</span>{{ end }}
+        </div>
+        {{ with .Content }}<div class="talk__abstract">{{ . }}</div>{{ end }}
+        {{ if or .Params.slides .Params.video }}
+        <div class="talk__links">
+          {{ with .Params.slides }}<a href="{{ . | relURL }}" target="_blank" rel="noopener noreferrer"><i class="icon-file-pdf" aria-hidden="true"></i> Slides</a>{{ end }}
+          {{ with .Params.video }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer"><i class="icon-youtube" aria-hidden="true"></i> Video</a>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
